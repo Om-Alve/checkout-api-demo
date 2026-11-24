@@ -65,6 +65,7 @@ describe("pricing", () => {
       currency: "USD",
       itemCount: 4,
       subtotal: 7600,
+      promotion: 0,
       discount: 760,
       shipping: 699,
       tax: 564,
@@ -81,4 +82,38 @@ describe("pricing", () => {
     assert.equal(withCode.total, 8385);
   });
 
+  it("takes 10% off the first item when it costs $50 or more", () => {
+    const cart: Cart = {
+      id: "cart-2",
+      currency: "USD",
+      items: [
+        { sku: "JKT-04", name: "Rain jacket", price: 8999, quantity: 1 },
+        { sku: "SOCK-2", name: "Wool socks", price: 1200, quantity: 2 },
+      ],
+    };
+    assert.deepEqual(priceCart(cart), {
+      cartId: "cart-2",
+      currency: "USD",
+      itemCount: 3,
+      subtotal: 11399,
+      promotion: 900,
+      discount: 0,
+      shipping: 0,
+      tax: 866,
+      total: 11365,
+    });
+  });
+
+  it("applies the first-item promotion only to the first item", () => {
+    const cart: Cart = {
+      id: "cart-3",
+      currency: "USD",
+      items: [
+        { sku: "SOCK-2", name: "Wool socks", price: 1200, quantity: 1 },
+        { sku: "JKT-04", name: "Rain jacket", price: 8999, quantity: 1 },
+      ],
+    };
+    assert.equal(priceCart(cart).promotion, 0);
+    assert.equal(priceCart(cart).total, 11040);
+  });
 });

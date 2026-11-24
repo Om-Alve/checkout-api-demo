@@ -64,6 +64,7 @@ describe("http", () => {
         currency: "USD",
         itemCount: 4,
         subtotal: 7600,
+        promotion: 0,
         discount: 760,
         shipping: 699,
         tax: 564,
