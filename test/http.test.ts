@@ -36,7 +36,7 @@ describe("http", () => {
   it("reports health and version", async () => {
     assert.deepEqual(await request("GET", "/healthz"), {
       status: 200,
-      body: { status: "ok", version: "2.14.2" },
+      body: { status: "ok", version: "2.14.3" },
     });
   });
 
