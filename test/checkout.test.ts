@@ -117,4 +117,18 @@ describe("pricing", () => {
     assert.equal(summary.promotion, 0);
     assert.equal(summary.subtotal, 0);
   });
+
+  it("warns when pricing an empty cart", () => {
+    const original = console.warn;
+    const warnings: unknown[][] = [];
+    console.warn = (...args: unknown[]) => {
+      warnings.push(args);
+    };
+    try {
+      priceCart({ id: "cart-5", items: [] });
+    } finally {
+      console.warn = original;
+    }
+    assert.equal(warnings.length, 1);
+  });
 });
