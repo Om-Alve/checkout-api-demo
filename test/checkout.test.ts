@@ -111,4 +111,10 @@ describe("pricing", () => {
     assert.equal(priceCart(cart).promotion, 0);
     assert.equal(priceCart(cart).total, 11040);
   });
+
+  it("prices an empty cart without a first-item promotion", () => {
+    const cart: Cart = { id: "cart-empty", items: [] };
+    assert.equal(priceCart(cart).promotion, 0);
+    assert.equal(priceCart(cart).subtotal, 0);
+  });
 });
