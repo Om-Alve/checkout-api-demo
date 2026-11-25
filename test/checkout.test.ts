@@ -112,8 +112,10 @@ describe("pricing", () => {
     assert.equal(priceCart(cart).total, 11040);
   });
 
-  it("prices an empty cart without a promotion", () => {
+  it("prices an empty cart without a promotion", (t) => {
+    const warn = t.mock.method(console, "warn", () => {});
     const summary = priceCart({ id: "cart-4", items: [] });
+    assert.equal(warn.mock.callCount(), 1);
     assert.equal(summary.promotion, 0);
     assert.equal(summary.subtotal, 0);
   });
