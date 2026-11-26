@@ -117,4 +117,10 @@ describe("pricing", () => {
     assert.equal(priceCart(cart).promotion, 0);
     assert.equal(priceCart(cart).total, 699);
   });
+
+  it("warns when pricing an empty cart", (t) => {
+    const warn = t.mock.method(console, "warn", () => {});
+    priceCart({ id: "cart-5", items: [] });
+    assert.equal(warn.mock.callCount(), 1);
+  });
 });
