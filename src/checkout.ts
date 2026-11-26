@@ -67,7 +67,11 @@ export function tax(amount: number): number {
 
 export function firstItemPromotion(cart: Cart): number {
   const first = cart.items[0];
-  if (!first || first.price < FIRST_ITEM_PROMO_MIN_PRICE) return 0;
+  if (!first) {
+    console.warn(`checkout: cart ${cart.id} has no items`);
+    return 0;
+  }
+  if (first.price < FIRST_ITEM_PROMO_MIN_PRICE) return 0;
   return Math.round((first.price * FIRST_ITEM_PROMO_PERCENT) / 100);
 }
 

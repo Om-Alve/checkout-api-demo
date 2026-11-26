@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it, mock } from "node:test";
 import {
   type Cart,
   discountAmount,
@@ -116,5 +116,16 @@ describe("pricing", () => {
     const summary = priceCart({ id: "cart-4", items: [] });
     assert.equal(summary.promotion, 0);
     assert.equal(summary.subtotal, 0);
+  });
+
+  it("logs a warning when the cart has no items", () => {
+    const warn = mock.method(console, "warn", () => {});
+    try {
+      priceCart({ id: "cart-5", items: [] });
+      assert.equal(warn.mock.callCount(), 1);
+      assert.match(String(warn.mock.calls[0].arguments[0]), /cart-5 has no items/);
+    } finally {
+      warn.mock.restore();
+    }
   });
 });
