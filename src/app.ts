@@ -60,7 +60,12 @@ export function createApp(store = new CartStore()): Express {
       res.status(400).json({ error: quantity.error });
       return;
     }
-    res.json(store.setQuantity(cart, req.params.sku, quantity.value));
+    const updated = store.setQuantity(cart, req.params.sku, quantity.value);
+    if (!updated) {
+      res.status(404).json({ error: "line item not found" });
+      return;
+    }
+    res.json(updated);
   });
 
   app.post("/checkout", (req, res) => {
