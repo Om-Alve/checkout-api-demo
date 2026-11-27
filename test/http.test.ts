@@ -99,6 +99,14 @@ describe("http", () => {
     });
   });
 
+  it("answers 404 when changing the quantity of a line not in the cart", async () => {
+    const id = await createCart();
+    assert.deepEqual(await request("PATCH", `/carts/${id}/items/MUG-01`, { quantity: 2 }), {
+      status: 404,
+      body: { error: "line item not found" },
+    });
+  });
+
   it("rejects malformed line items with 400", async () => {
     const id = await createCart();
     assert.deepEqual(await request("POST", `/carts/${id}/items`, { sku: "MUG-01", price: 1800 }), {

@@ -60,6 +60,10 @@ export function createApp(store = new CartStore()): Express {
       res.status(400).json({ error: quantity.error });
       return;
     }
+    if (quantity.value > 0 && !cart.items.some((line) => line.sku === req.params.sku)) {
+      res.status(404).json({ error: "line item not found" });
+      return;
+    }
     res.json(store.setQuantity(cart, req.params.sku, quantity.value));
   });
 
