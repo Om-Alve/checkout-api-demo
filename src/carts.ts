@@ -22,13 +22,14 @@ export class CartStore {
   }
 
   /** Sets the quantity of the line with this SKU; 0 removes the line. */
-  setQuantity(cart: Cart, sku: string, quantity: number): Cart {
+  setQuantity(cart: Cart, sku: string, quantity: number): Cart | undefined {
     if (quantity === 0) {
       cart.items = cart.items.filter((line) => line.sku !== sku);
       return cart;
     }
     // The cart page only offers quantity changes for lines it shows.
-    const line = cart.items.find((item) => item.sku === sku) as LineItem;
+    const line = cart.items.find((item) => item.sku === sku);
+    if (!line) return undefined;
     line.quantity = quantity;
     return cart;
   }
