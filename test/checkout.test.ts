@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import * as Sentry from "@sentry/node";
 import {
   type Cart,
   discountAmount,
@@ -116,5 +117,22 @@ describe("pricing", () => {
     const summary = priceCart({ id: "cart-4", items: [] });
     assert.equal(summary.promotion, 0);
     assert.equal(summary.subtotal, 0);
+  });
+
+  it("logs a Sentry warning when pricing an empty cart", async () => {
+    const events: Sentry.ErrorEvent[] = [];
+    Sentry.init({
+      dsn: "https://public@o0.ingest.sentry.io/0",
+      defaultIntegrations: false,
+      beforeSend: (event) => {
+        events.push(event);
+        return null;
+      },
+    });
+    priceCart({ id: "cart-5", items: [] });
+    await Sentry.flush(1000);
+    assert.equal(events.length, 1);
+    assert.equal(events[0].level, "warning");
+    assert.equal(events[0].message, "Checkout of empty cart cart-5");
   });
 });
